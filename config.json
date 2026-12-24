@@ -1,0 +1,95 @@
+{
+  "botName": "AZRIEL V1",
+  "botVersion": "2.0.0",
+  "author": "DOSK",
+  "prefix": "/",
+  "language": "ar",
+  "timezone": "Africa/Algiers",
+
+  "ownerID": "61595927493694",
+  "adminBot": [61595927493694],
+  "superAdminBot": [61595927493694],
+
+  "adminOnly": {
+    "enable": true,
+    "note": "عند التفعيل يرد البوت فقط على الأدمن"
+  },
+
+  "facebookAccount": {
+    "email": "",
+    "password": "",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; M2102J20SG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36",
+    "intervalGetNewCookie": 1440
+  },
+
+  "dashboard": {
+    "port": 5000,
+    "password": "azriel30"
+  },
+
+  "stealth": {
+    "enable": true,
+    "sleepHourStart": 1,
+    "sleepHourEnd": 7,
+    "note": "البوت يحاكي النوم بين الساعة 1 و 7 صباحاً"
+  },
+
+  "accountRotation": {
+    "enable": false,
+    "rotationCooldownMinutes": 3,
+    "sendFailureThreshold": 5,
+    "accounts": []
+  },
+
+  "mqttHealthCheck": {
+    "enable": true,
+    "silentTimeoutMinutes": 10,
+    "checkIntervalMinMinutes": 2,
+    "checkIntervalMaxMinutes": 5,
+    "maxRestarts": 5,
+    "notifyAdmins": true
+  },
+
+  "keepAlive": {
+    "enable": true,
+    "pingIntervalMinMinutes": 8,
+    "pingIntervalMaxMinutes": 15
+  },
+
+  "rateLimit": {
+    "maxMessagesPerWindow": 5,
+    "windowMs": 8000
+  },
+
+  "protection": {
+    "logFilter": { "enabled": true, "patterns": [] },
+    "instanceLock": { "enabled": true },
+    "sessionGuard": { "enabled": true },
+    "sessionHold": { "enabled": true },
+    "watchdog": { "enabled": true },
+    "autoLock": {
+      "enable": true,
+      "maxCommands": 15,
+      "windowSeconds": 30,
+      "unlockAfterMinutes": 10,
+      "notifyAdmins": true
+    },
+    "presence": {
+      "enabled": false,
+      "minIntervalMinutes": 20,
+      "maxIntervalMinutes": 60,
+      "onlineDurationMinMinutes": 3,
+      "onlineDurationMaxMinutes": 8
+    },
+    "userAgentRotation": { "enabled": true },
+    "sleepHours": { "enabled": true, "start": 1, "end": 7, "timezone": "Africa/Algiers" },
+    "e2ee": { "enabled": true }
+  },
+
+  "pollIntervalMs": 6000,
+
+  "database": {
+    "type": "sqlite",
+    "path": "data/azriel.sqlite"
+  }
+}
