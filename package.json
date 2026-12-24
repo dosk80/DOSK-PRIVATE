@@ -1,0 +1,44 @@
+{
+  "name": "azriel-v1",
+  "version": "2.0.0",
+  "description": "AZRIEL V1 — DoskBot Engine | Copyright © 2025 DOSK",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node Azriel.js",
+    "test": "node --test",
+    "postinstall": "node scripts/fix-esm.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
+    "@vangbanlanhat/fca-unofficial": "^1.4.10",
+    "axios": "^1.16.1",
+    "body-parser": "^1.20.5",
+    "chalk": "^4.1.2",
+    "express": "^4.22.2",
+    "fb-messenger-e2ee": "^0.1.12",
+    "fs-extra": "^11.3.5",
+    "gradient-string": "^2.0.2",
+    "moment-timezone": "^0.5.48",
+    "mqtt": "^3.0.0",
+    "socket.io": "^4.8.3",
+    "ws": "^8.23.2",
+    "yt-search": "^2.13.1"
+  },
+  "overrides": {
+    "tar": "7.5.22"
+  },
+  "author": "DOSK",
+  "license": "UNLICENSED",
+  "keywords": [
+    "facebook",
+    "messenger",
+    "bot",
+    "AZRIEL",
+    "DOSK",
+    "chatbot"
+  ]
+}
