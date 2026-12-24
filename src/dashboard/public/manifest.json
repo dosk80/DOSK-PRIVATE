@@ -1,0 +1,27 @@
+{
+  "name": "AZRIEL V1 Bot",
+  "short_name": "AZRIEL",
+  "description": "AZRIEL V1 — DoskBot Engine Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#0A84FF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/angel.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/angel.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "lang": "ar",
+  "dir": "rtl"
+}

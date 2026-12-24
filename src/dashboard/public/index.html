@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AZRIEL V1</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/angel.png">
+<meta name="theme-color" content="#08060c">
+<style>
+:root{--bg:#08060c;--card:#14101a;--line:#2a2132;--red:#dc263a;--txt:#f5f0f2;--dim:#9c909f;--ok:#2ecc71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma,sans-serif;font-size:14px;padding-bottom:30px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+h1{font-size:20px;letter-spacing:2px}h2{font-size:15px;margin-bottom:10px}
+input,textarea,button{font:inherit;color:var(--txt);border-radius:10px;border:1px solid var(--line);padding:11px 12px}
+input,textarea{width:100%;background:#0c0911;margin-bottom:10px}
+textarea{min-height:130px;resize:vertical}
+.code{direction:ltr;text-align:left;font:12px monospace;min-height:300px}
+button{background:#221a2a;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+#login .card{width:100%;max-width:360px;text-align:center}
+#login img{width:110px;height:110px;border-radius:24px;margin-bottom:10px}
+header{display:flex;align-items:center;gap:12px;padding-top:16px}
+header img{width:46px;height:46px;border-radius:12px}
+header .grow{flex:1}.dim{color:var(--dim);font-size:12px}
+.badge{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px}
+.badge.on{color:var(--ok);border-color:var(--ok)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px;position:sticky;top:0;background:var(--bg)}
+nav button{white-space:nowrap}nav button.sel{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{margin-top:12px;grid-column:auto}
+.grid{column-gap:10px;row-gap:0}
+.val{font-size:18px;font-weight:700;margin-top:4px;word-break:break-all;direction:ltr;text-align:right}
+.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.item .grow{flex:1;min-width:0;word-break:break-word}
+#logs{direction:ltr;text-align:left;font:11px/1.6 monospace;white-space:pre-wrap;word-break:break-word;height:60vh;overflow:auto}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:420px;margin:auto;background:#251c2e;border:1px solid var(--red);border-radius:12px;padding:12px;text-align:center}
+footer{text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="card" id="loginForm">
+    <img src="/angel.png" alt="AZRIEL">
+    <h1>AZRIEL V1</h1>
+    <p class="dim" style="margin:6px 0 16px">لوحة التحكم</p>
+    <input type="password" id="pwd" placeholder="كلمة السر" autocomplete="current-password">
+    <button class="main" style="width:100%">دخول</button>
+  </form>
+</section>
+
+<main id="app" class="wrap" hidden>
+  <header>
+    <img src="/angel.png" alt="">
+    <div class="grow"><h1>AZRIEL V1</h1><div class="dim">DoskBot Engine · @anbuinfosec/fca-unofficial</div></div>
+    <span class="badge" id="state">غير متصل</span>
+    <button id="logout">خروج</button>
+  </header>
+  <nav id="tabs">
+    <button data-tab="home" class="sel">الرئيسية</button>
+    <button data-tab="cookies">الكوكيز</button>
+    <button data-tab="commands">الأوامر</button>
+    <button data-tab="send">المسنجر</button>
+    <button data-tab="admins">الأدمن</button>
+    <button data-tab="addlock">AddLock</button>
+    <button data-tab="config">الإعدادات</button>
+    <button data-tab="logs">السجل</button>
+  </nav>
+
+  <section data-page="home">
+    <div class="grid" id="stats"></div>
+    <div class="card row">
+      <button class="main" id="relogin">إعادة تسجيل الدخول</button>
+      <button id="reboot">إعادة تشغيل البوت</button>
+    </div>
+  </section>
+
+  <section data-page="cookies" hidden>
+    <div class="card">
+      <h2>رفع الكوكيز (AppState)</h2>
+      <p class="dim" style="margin-bottom:10px">سيتم حفظ الكوكيز وتسجيل الدخول عبر @anbuinfosec/fca-unofficial</p>
+      <textarea class="code" id="cookieText" placeholder="الصق الكوكيز هنا" spellcheck="false"></textarea>
+      <button class="main" id="saveCookies">حفظ وتسجيل الدخول</button>
+    </div>
+  </section>
+
+  <section data-page="commands" hidden>
+    <div class="card" id="editor" hidden>
+      <h2 id="editName"></h2>
+      <textarea class="code" id="editCode" spellcheck="false"></textarea>
+      <div class="row"><button class="main" id="saveCode">حفظ</button><button id="closeCode">إغلاق</button></div>
+    </div>
+    <div class="card"><h2>الأوامر</h2><div id="cmdList"></div></div>
+  </section>
+
+  <section data-page="send" hidden>
+    <div class="card">
+      <h2>إرسال رسالة</h2>
+      <input id="sendTid" placeholder="معرف المحادثة" inputmode="numeric">
+      <textarea id="sendBody" placeholder="الرسالة"></textarea>
+      <button class="main" id="sendBtn">إرسال</button>
+    </div>
+    <div class="card"><h2>المحادثات</h2><div id="threadList"></div></div>
+  </section>
+
+  <section data-page="admins" hidden>
+    <div class="card">
+      <h2>الأدمن</h2>
+      <p class="dim">معرف المالك</p><input id="ownerID" inputmode="numeric">
+      <p class="dim">adminBot (معرفات تفصلها فاصلة)</p><input id="adminBot">
+      <p class="dim">superAdminBot</p><input id="superAdminBot">
+      <button class="main" id="saveAdmins">حفظ</button>
+    </div>
+  </section>
+
+  <section data-page="addlock" hidden>
+    <div class="card">
+      <h2>AddLock</h2>
+      <p class="dim">إضافة الحسابات تتم بالأمر ‎/addlock داخل المحادثة.</p>
+      <div id="lockList"></div>
+    </div>
+  </section>
+
+  <section data-page="config" hidden>
+    <div class="card">
+      <h2>config.json</h2>
+      <textarea class="code" id="cfgText" spellcheck="false"></textarea>
+      <button class="main" id="saveCfg">حفظ</button>
+    </div>
+  </section>
+
+  <section data-page="logs" hidden>
+    <div class="card"><h2>السجل المباشر</h2><div id="logs"></div></div>
+  </section>
+
+  <footer class="dim">『 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐃𝐎𝐒𝐊 』</footer>
+</main>
+<div id="toast" hidden></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try { return sessionStorage.getItem("azriel_token") || ""; } catch(_) { return ""; } },
+  set(v){ try { v ? sessionStorage.setItem("azriel_token", v) : sessionStorage.removeItem("azriel_token"); } catch(_) {} }
+};
+let token = store.get(), socket = null, timer = null, toastTimer = null, editing = "";
+
+function toast(text){
+  $("toast").textContent = text; $("toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 3500);
+}
+async function api(url, body, method){
+  const res = await fetch("/api" + url, {
+    method: method || (body ? "POST" : "GET"),
+    headers: { "Content-Type": "application/json", "x-azriel-token": token },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (res.status === 401) { showLogin(); throw new Error("انتهت الجلسة، سجل الدخول من جديد"); }
+  const data = await res.json();
+  if (data.ok === false) throw new Error(data.error || "فشل الطلب");
+  return data;
+}
+const run = fn => async () => { try { await fn(); } catch(e) { toast("❌ " + e.message); } };
+
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function list(box, rows, build){
+  box.replaceChildren(...(rows.length ? rows.map(build) : [el("p","لا توجد بيانات","dim")]));
+}
+function row(title, sub, ...buttons){
+  const item = el("div", undefined, "item"), info = el("div", undefined, "grow");
+  info.append(el("div", title), el("div", sub, "dim"));
+  item.append(info, ...buttons);
+  return item;
+}
+function button(text, fn){ const b = el("button", text); b.onclick = run(fn); return b; }
+
+function setState(on){
+  $("state").textContent = on ? "متصل 🟢" : "غير متصل";
+  $("state").classList.toggle("on", on);
+}
+function showStats(s){
+  const sec = Math.floor((s.uptime || 0) / 1000);
+  const up = `${Math.floor(sec/86400)}d ${Math.floor(sec%86400/3600)}h ${Math.floor(sec%3600/60)}m`;
+  const rows = [["مدة التشغيل",up],["الأوامر",s.commands],["الرسائل",s.totalMessages],["الأوامر المنفذة",s.totalCommands],
+    ["المحادثات",s.activeThreads],["المستخدمون",s.activeUsers],["الذاكرة",s.memMB + " MB"],["Bot ID",s.botID || "—"]];
+  $("stats").replaceChildren(...rows.map(([k,v]) => {
+    const c = el("div", undefined, "card"); c.append(el("div",k,"dim"), el("div",String(v),"val")); return c;
+  }));
+  setState(!!s.online);
+}
+function addLog(entry){
+  const box = $("logs"), bottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  box.append(el("div", entry.line));
+  while (box.children.length > 300) box.firstChild.remove();
+  if (bottom) box.scrollTop = box.scrollHeight;
+}
+
+const loaders = {
+  async home(){ showStats(await api("/stats")); },
+  async cookies(){},
+  async commands(){
+    const d = await api("/commands");
+    list($("cmdList"), d.commands, c => row("/" + c.name, c.description, button("تعديل", async () => {
+      const s = await api(`/commands/${encodeURIComponent(c.name)}/source`);
+      editing = s.name; $("editName").textContent = s.name + ".js"; $("editCode").value = s.code;
+      $("editor").hidden = false; $("editor").scrollIntoView();
+    })));
+  },
+  async send(){
+    const d = await api("/messenger/threads");
+    list($("threadList"), d.threads, t => row(t.name, t.lastBody || t.tid,
+      button("اختيار", async () => { $("sendTid").value = t.tid; window.scrollTo(0,0); })));
+  },
+  async admins(){
+    const d = await api("/admins");
+    $("ownerID").value = d.ownerID;
+    $("adminBot").value = d.adminBot.join(", ");
+    $("superAdminBot").value = d.superAdminBot.join(", ");
+  },
+  async addlock(){
+    const d = await api("/addlock");
+    list($("lockList"), Object.entries(d.config), ([tid, c]) => row(tid,
+      `${c.enabled ? "✅ مفعل" : "⏹ متوقف"} — الحسابات: ${(c.accounts || c.links || []).length}`,
+      button(c.enabled ? "إيقاف" : "تفعيل", async () => { await api("/addlock", { tid, enabled: !c.enabled }); await loaders.addlock(); }),
+      button("حذف", async () => {
+        if (!confirm("حذف إعدادات هذه المجموعة؟")) return;
+        await api("/addlock/" + encodeURIComponent(tid), null, "DELETE"); await loaders.addlock();
+      })));
+  },
+  async config(){ $("cfgText").value = JSON.stringify((await api("/config")).config, null, 2); },
+  async logs(){
+    const d = await api("/logs");
+    $("logs").replaceChildren(); d.logs.forEach(addLog);
+  }
+};
+
+function openTab(name){
+  document.querySelectorAll("[data-page]").forEach(p => p.hidden = p.dataset.page !== name);
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("sel", b.dataset.tab === name));
+  run(loaders[name])();
+}
+function stopLive(){ clearInterval(timer); if (socket) { socket.disconnect(); socket = null; } }
+function showLogin(){ stopLive(); token = ""; store.set(""); $("app").hidden = true; $("login").hidden = false; }
+function showApp(){
+  stopLive(); $("login").hidden = true; $("app").hidden = false; openTab("home");
+  if (window.io) {
+    socket = window.io({ auth: { token } });
+    socket.on("stats-update", showStats);
+    socket.on("bot-status", s => setState(s.status === "online"));
+    socket.on("log-line", addLog);
+  }
+  timer = setInterval(() => api("/stats").then(showStats).catch(() => {}), 10000);
+}
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const d = await api("/login", { password: $("pwd").value });
+    token = d.token; store.set(token); $("pwd").value = ""; showApp();
+  } catch(err) { toast("❌ " + err.message); }
+};
+$("logout").onclick = async () => { try { await api("/logout", {}); } catch(_) {} showLogin(); };
+$("tabs").onclick = e => { if (e.target.dataset.tab) openTab(e.target.dataset.tab); };
+$("relogin").onclick = run(async () => {
+  toast("⏳ جاري تسجيل الدخول عبر @anbuinfosec/fca-unofficial...");
+  const d = await api("/fca/login", {});
+  setState(true);
+  showStats(await api("/stats"));
+  toast(`✅ تم تسجيل الدخول${d.botID ? " (UID: " + d.botID + ")" : ""}`);
+});
+$("reboot").onclick = run(async () => {
+  if (!confirm("إعادة تشغيل البوت؟ ستحتاج لتسجيل الدخول من جديد.")) return;
+  await api("/control", { action: "stop" }); toast("✅ جاري إعادة التشغيل");
+});
+$("saveCookies").onclick = run(async () => {
+  const raw = $("cookieText").value.trim();
+  if (!raw) throw new Error("أدخل الكوكيز أولاً");
+  toast("⏳ جاري حفظ الكوكيز وتسجيل الدخول...");
+  const d = await api("/fca/login", { cookies: raw });
+  $("cookieText").value = "";
+  setState(true);
+  showStats(await api("/stats"));
+  toast(`✅ تم حفظ ${d.cookiesCount || 0} كوكي وتسجيل الدخول${d.botID ? " (UID: " + d.botID + ")" : ""}`);
+});
+$("saveCode").onclick = run(async () => {
+  const d = await api(`/commands/${encodeURIComponent(editing)}/source`, { code: $("editCode").value });
+  toast(d.message);
+});
+$("closeCode").onclick = () => $("editor").hidden = true;
+$("sendBtn").onclick = run(async () => {
+  await api("/messenger/send", { threadID: $("sendTid").value.trim(), body: $("sendBody").value });
+  $("sendBody").value = ""; toast("✅ تم الإرسال");
+});
+$("saveAdmins").onclick = run(async () => {
+  const ids = id => $(id).value.split(/[\s,،]+/).filter(Boolean);
+  await api("/admins", { ownerID: $("ownerID").value.trim(), adminBot: ids("adminBot"), superAdminBot: ids("superAdminBot") });
+  toast("✅ تم الحفظ");
+});
+$("saveCfg").onclick = run(async () => {
+  let cfg;
+  try { cfg = JSON.parse($("cfgText").value); } catch(_) { throw new Error("صيغة JSON غير صحيحة"); }
+  if (cfg.facebookAccount && !cfg.facebookAccount.password) delete cfg.facebookAccount;
+  await api("/config", cfg); toast("✅ تم الحفظ");
+});
+
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister())).catch(() => {});
+
+token ? showApp() : showLogin();
+</script>
+</body>
+</html>
