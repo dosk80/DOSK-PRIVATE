@@ -1,0 +1,8 @@
+{
+  "name": "dosk-fca",
+  "version": "4.0.0",
+  "description": "Dosk-FCA — Facebook Client Abstractions للـ AZRIEL V1. إرسال الصور والفيديوهات والصوت من URL. Copyright © 2025 DOSK.",
+  "main": "index.js",
+  "author": "DOSK",
+  "license": "MIT"
+}
